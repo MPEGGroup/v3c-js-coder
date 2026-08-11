@@ -1,0 +1,13 @@
+{
+  "name": "v3c_js_coder",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo 'No build step required for generated scaffold.'",
+    "test": "node test/cb01_smoke.test.js && node test/cb01_parity_diff.test.js && node test/cb01_print_details.test.js",
+    "test:cb01": "node test/cb01_smoke.test.js && node test/cb01_parity_diff.test.js && node test/cb01_print_details.test.js",
+    "test:cb01-print": "node test/cb01_print_details.test.js",
+    "test:cb01-print-file": "node test/cb01_print_file.test.js"
+  }
+}

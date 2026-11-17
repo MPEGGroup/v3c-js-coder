@@ -21794,19 +21794,59 @@
                         }
                       },
                       {
-                        "kind": "CodeArray",
-                        "syntaxElement": "afti_auxiliary_video_tile_row_height",
-                        "sizeExpression": {
-                          "kind": "InfixOperator",
+                        "kind": "ForStatement",
+                        "initialization": {
+                          "kind": "AssignmentOperator",
                           "lhs": {
-                            "kind": "SyntaxElementReference",
-                            "syntaxElement": "afti_num_tiles_in_atlas_frame_minus1",
-                            "subscripts": []
+                            "kind": "LocalVariableReference",
+                            "name": "i"
                           },
-                          "op": "+",
+                          "op": "=",
                           "rhs": {
                             "kind": "Number",
-                            "value": 1
+                            "value": 0
+                          }
+                        },
+                        "condition": {
+                          "kind": "InfixOperator",
+                          "lhs": {
+                            "kind": "LocalVariableReference",
+                            "name": "i"
+                          },
+                          "op": "<",
+                          "rhs": {
+                            "kind": "InfixOperator",
+                            "lhs": {
+                              "kind": "SyntaxElementReference",
+                              "syntaxElement": "afti_num_tiles_in_atlas_frame_minus1",
+                              "subscripts": []
+                            },
+                            "op": "+",
+                            "rhs": {
+                              "kind": "Number",
+                              "value": 1
+                            }
+                          }
+                        },
+                        "iteration": {
+                          "kind": "PostfixOperator",
+                          "arg": {
+                            "kind": "LocalVariableReference",
+                            "name": "i"
+                          },
+                          "op": "++"
+                        },
+                        "statement": {
+                          "kind": "ExpressionStatement",
+                          "expression": {
+                            "kind": "Code",
+                            "syntaxElement": "afti_auxiliary_video_tile_row_height",
+                            "subscripts": [
+                              {
+                                "kind": "LocalVariableReference",
+                                "name": "i"
+                              }
+                            ]
                           }
                         }
                       }

@@ -8,6 +8,7 @@
     "test": "node test/cb01_smoke.test.js && node test/cb01_parity_diff.test.js && node test/cb01_print_details.test.js",
     "test:cb01": "node test/cb01_smoke.test.js && node test/cb01_parity_diff.test.js && node test/cb01_print_details.test.js",
     "test:cb01-print": "node test/cb01_print_details.test.js",
-    "test:cb01-print-file": "node test/cb01_print_file.test.js"
+    "test:cb01-print-file": "node test/cb01_print_file.test.js",
+    "test:bitstream-large-offset": "node test/bitstream_large_offset.test.js"
   }
 }

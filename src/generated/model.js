@@ -15013,7 +15013,7 @@ export const semanticModel = {
                 "kind": "ExpressionStatement",
                 "expression": {
                   "kind": "Code",
-                  "syntaxElement": "ptl_priority_order_enable_flag",
+                  "syntaxElement": "ptl_reserved_zero_15bits",
                   "subscripts": []
                 }
               },
@@ -15021,7 +15021,7 @@ export const semanticModel = {
                 "kind": "ExpressionStatement",
                 "expression": {
                   "kind": "Code",
-                  "syntaxElement": "ptl_reserved_zero_15bits",
+                  "syntaxElement": "ptl_priority_order_enable_flag",
                   "subscripts": []
                 }
               },
@@ -15158,10 +15158,10 @@ export const semanticModel = {
               "fixedValue": null
             },
             {
-              "name": "ptl_priority_order_enable_flag",
+              "name": "ptl_reserved_zero_15bits",
               "subscriptNames": [],
               "descriptor": "u",
-              "argument": 1,
+              "argument": 15,
               "hasInferredValue": false,
               "inferredValueExpression": null,
               "hasBitDepth": false,
@@ -15171,10 +15171,10 @@ export const semanticModel = {
               "fixedValue": null
             },
             {
-              "name": "ptl_reserved_zero_15bits",
+              "name": "ptl_priority_order_enable_flag",
               "subscriptNames": [],
               "descriptor": "u",
-              "argument": 15,
+              "argument": 1,
               "hasInferredValue": false,
               "inferredValueExpression": null,
               "hasBitDepth": false,
@@ -15872,29 +15872,34 @@ export const semanticModel = {
                           ]
                         },
                         {
-                          "kind": "ExpressionStatement",
-                          "expression": {
-                            "kind": "AssignmentOperator",
-                            "lhs": {
-                              "kind": "LocalVariableReference",
-                              "name": "m"
-                            },
-                            "op": "=",
-                            "rhs": {
-                              "kind": "Code",
-                              "syntaxElement": "ai_attribute_dimension_partitions_minus1",
-                              "subscripts": [
-                                {
-                                  "kind": "ArgumentReference",
-                                  "name": "atlasID"
-                                },
-                                {
+                          "kind": "CompoundStatement",
+                          "statements": [
+                            {
+                              "kind": "ExpressionStatement",
+                              "expression": {
+                                "kind": "AssignmentOperator",
+                                "lhs": {
                                   "kind": "LocalVariableReference",
-                                  "name": "i"
+                                  "name": "m"
+                                },
+                                "op": "=",
+                                "rhs": {
+                                  "kind": "Code",
+                                  "syntaxElement": "ai_attribute_dimension_partitions_minus1",
+                                  "subscripts": [
+                                    {
+                                      "kind": "ArgumentReference",
+                                      "name": "atlasID"
+                                    },
+                                    {
+                                      "kind": "LocalVariableReference",
+                                      "name": "i"
+                                    }
+                                  ]
                                 }
-                              ]
+                              }
                             }
-                          }
+                          ]
                         }
                       ]
                     },
@@ -16008,33 +16013,38 @@ export const semanticModel = {
                                 ]
                               },
                               {
-                                "kind": "ExpressionStatement",
-                                "expression": {
-                                  "kind": "AssignmentOperator",
-                                  "lhs": {
-                                    "kind": "LocalVariableReference",
-                                    "name": "n"
-                                  },
-                                  "op": "=",
-                                  "rhs": {
-                                    "kind": "Code",
-                                    "syntaxElement": "ai_attribute_partition_channels_minus1",
-                                    "subscripts": [
-                                      {
-                                        "kind": "ArgumentReference",
-                                        "name": "atlasID"
-                                      },
-                                      {
+                                "kind": "CompoundStatement",
+                                "statements": [
+                                  {
+                                    "kind": "ExpressionStatement",
+                                    "expression": {
+                                      "kind": "AssignmentOperator",
+                                      "lhs": {
                                         "kind": "LocalVariableReference",
-                                        "name": "i"
+                                        "name": "n"
                                       },
-                                      {
-                                        "kind": "LocalVariableReference",
-                                        "name": "k"
+                                      "op": "=",
+                                      "rhs": {
+                                        "kind": "Code",
+                                        "syntaxElement": "ai_attribute_partition_channels_minus1",
+                                        "subscripts": [
+                                          {
+                                            "kind": "ArgumentReference",
+                                            "name": "atlasID"
+                                          },
+                                          {
+                                            "kind": "LocalVariableReference",
+                                            "name": "i"
+                                          },
+                                          {
+                                            "kind": "LocalVariableReference",
+                                            "name": "k"
+                                          }
+                                        ]
                                       }
-                                    ]
+                                    }
                                   }
-                                }
+                                ]
                               }
                             ]
                           },
@@ -43321,6 +43331,14 @@ export const semanticModel = {
                 "kind": "ExpressionStatement",
                 "expression": {
                   "kind": "Code",
+                  "syntaxElement": "aaps_vpcc_gs_geometry_prediction_present_flag",
+                  "subscripts": []
+                }
+              },
+              {
+                "kind": "ExpressionStatement",
+                "expression": {
+                  "kind": "Code",
                   "syntaxElement": "aaps_vpcc_gs_data_arrangement_method",
                   "subscripts": []
                 }
@@ -43426,6 +43444,24 @@ export const semanticModel = {
                     "expression": {
                       "kind": "SyntaxStructureReference",
                       "syntaxStructure": "gs_scale_transform",
+                      "arguments": []
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "IfStatement",
+                "args": [
+                  {
+                    "kind": "SyntaxElementReference",
+                    "syntaxElement": "aaps_vpcc_gs_geometry_prediction_present_flag",
+                    "subscripts": []
+                  },
+                  {
+                    "kind": "ExpressionStatement",
+                    "expression": {
+                      "kind": "SyntaxStructureReference",
+                      "syntaxStructure": "gs_geometry_prediction",
                       "arguments": []
                     }
                   }
@@ -43734,6 +43770,19 @@ export const semanticModel = {
             },
             {
               "name": "aaps_vpcc_gs_scale_transform_present_flag",
+              "subscriptNames": [],
+              "descriptor": "u",
+              "argument": 1,
+              "hasInferredValue": false,
+              "inferredValueExpression": null,
+              "hasBitDepth": false,
+              "bitDepthExpression": null,
+              "hasLeaveProcess": false,
+              "leaveProcessBody": null,
+              "fixedValue": null
+            },
+            {
+              "name": "aaps_vpcc_gs_geometry_prediction_present_flag",
               "subscriptNames": [],
               "descriptor": "u",
               "argument": 1,
@@ -44188,7 +44237,7 @@ export const semanticModel = {
                                         "kind": "ExpressionStatement",
                                         "expression": {
                                           "kind": "Code",
-                                          "syntaxElement": "gsd_scale_same_num_quant_regions_minus1_flag",
+                                          "syntaxElement": "gsd_scale_same_num_quant_regions_flag",
                                           "subscripts": []
                                         }
                                       },
@@ -44197,7 +44246,7 @@ export const semanticModel = {
                                         "args": [
                                           {
                                             "kind": "SyntaxElementReference",
-                                            "syntaxElement": "gsd_scale_same_num_quant_regions_minus1_flag",
+                                            "syntaxElement": "gsd_scale_same_num_quant_regions_flag",
                                             "subscripts": []
                                           },
                                           {
@@ -44426,7 +44475,7 @@ export const semanticModel = {
                                                     "op": "!",
                                                     "arg": {
                                                       "kind": "SyntaxElementReference",
-                                                      "syntaxElement": "gsd_scale_same_num_quant_regions_minus1_flag",
+                                                      "syntaxElement": "gsd_scale_same_num_quant_regions_flag",
                                                       "subscripts": []
                                                     }
                                                   }
@@ -44703,22 +44752,14 @@ export const semanticModel = {
                                                             },
                                                             "op": "<",
                                                             "rhs": {
-                                                              "kind": "InfixOperator",
-                                                              "lhs": {
-                                                                "kind": "SyntaxElementReference",
-                                                                "syntaxElement": "gsd_scale_num_quant_regions_minus1",
-                                                                "subscripts": [
-                                                                  {
-                                                                    "kind": "LocalVariableReference",
-                                                                    "name": "i"
-                                                                  }
-                                                                ]
-                                                              },
-                                                              "op": "+",
-                                                              "rhs": {
-                                                                "kind": "Number",
-                                                                "value": 1
-                                                              }
+                                                              "kind": "SyntaxElementReference",
+                                                              "syntaxElement": "gsd_scale_num_quant_regions_minus1",
+                                                              "subscripts": [
+                                                                {
+                                                                  "kind": "LocalVariableReference",
+                                                                  "name": "i"
+                                                                }
+                                                              ]
                                                             }
                                                           },
                                                           "iteration": {
@@ -44769,22 +44810,14 @@ export const semanticModel = {
                                                             },
                                                             "op": "<",
                                                             "rhs": {
-                                                              "kind": "InfixOperator",
-                                                              "lhs": {
-                                                                "kind": "SyntaxElementReference",
-                                                                "syntaxElement": "gsd_scale_num_quant_regions_minus1",
-                                                                "subscripts": [
-                                                                  {
-                                                                    "kind": "LocalVariableReference",
-                                                                    "name": "i"
-                                                                  }
-                                                                ]
-                                                              },
-                                                              "op": "+",
-                                                              "rhs": {
-                                                                "kind": "Number",
-                                                                "value": 1
-                                                              }
+                                                              "kind": "SyntaxElementReference",
+                                                              "syntaxElement": "gsd_scale_num_quant_regions_minus1",
+                                                              "subscripts": [
+                                                                {
+                                                                  "kind": "LocalVariableReference",
+                                                                  "name": "i"
+                                                                }
+                                                              ]
                                                             }
                                                           },
                                                           "iteration": {
@@ -44934,17 +44967,9 @@ export const semanticModel = {
                                                 "kind": "CodeArray",
                                                 "syntaxElement": "gsd_opacity_region_step_size",
                                                 "sizeExpression": {
-                                                  "kind": "InfixOperator",
-                                                  "lhs": {
-                                                    "kind": "SyntaxElementReference",
-                                                    "syntaxElement": "gsd_opacity_num_quant_regions_minus1",
-                                                    "subscripts": []
-                                                  },
-                                                  "op": "+",
-                                                  "rhs": {
-                                                    "kind": "Number",
-                                                    "value": 1
-                                                  }
+                                                  "kind": "SyntaxElementReference",
+                                                  "syntaxElement": "gsd_opacity_num_quant_regions_minus1",
+                                                  "subscripts": []
                                                 }
                                               }
                                             ]
@@ -45001,7 +45026,7 @@ export const semanticModel = {
                                         "kind": "ExpressionStatement",
                                         "expression": {
                                           "kind": "Code",
-                                          "syntaxElement": "gsd_sh_same_num_quant_regions_minus1_flag",
+                                          "syntaxElement": "gsd_sh_same_num_quant_regions_flag",
                                           "subscripts": []
                                         }
                                       },
@@ -45010,7 +45035,7 @@ export const semanticModel = {
                                         "args": [
                                           {
                                             "kind": "SyntaxElementReference",
-                                            "syntaxElement": "gsd_sh_same_num_quant_regions_minus1_flag",
+                                            "syntaxElement": "gsd_sh_same_num_quant_regions_flag",
                                             "subscripts": []
                                           },
                                           {
@@ -45319,7 +45344,7 @@ export const semanticModel = {
                                                           "op": "!",
                                                           "arg": {
                                                             "kind": "SyntaxElementReference",
-                                                            "syntaxElement": "gsd_sh_same_num_quant_regions_minus1_flag",
+                                                            "syntaxElement": "gsd_sh_same_num_quant_regions_flag",
                                                             "subscripts": []
                                                           }
                                                         },
@@ -45722,26 +45747,18 @@ export const semanticModel = {
                                                                   "rhs": {
                                                                     "kind": "NestedExpression",
                                                                     "expression": {
-                                                                      "kind": "InfixOperator",
-                                                                      "lhs": {
-                                                                        "kind": "SyntaxElementReference",
-                                                                        "syntaxElement": "gsd_num_quant_regions_minus1",
-                                                                        "subscripts": [
-                                                                          {
-                                                                            "kind": "LocalVariableReference",
-                                                                            "name": "i"
-                                                                          },
-                                                                          {
-                                                                            "kind": "LocalVariableReference",
-                                                                            "name": "c"
-                                                                          }
-                                                                        ]
-                                                                      },
-                                                                      "op": "+",
-                                                                      "rhs": {
-                                                                        "kind": "Number",
-                                                                        "value": 1
-                                                                      }
+                                                                      "kind": "SyntaxElementReference",
+                                                                      "syntaxElement": "gsd_num_quant_regions_minus1",
+                                                                      "subscripts": [
+                                                                        {
+                                                                          "kind": "LocalVariableReference",
+                                                                          "name": "i"
+                                                                        },
+                                                                        {
+                                                                          "kind": "LocalVariableReference",
+                                                                          "name": "c"
+                                                                        }
+                                                                      ]
                                                                     }
                                                                   }
                                                                 },
@@ -45799,26 +45816,18 @@ export const semanticModel = {
                                                                   "rhs": {
                                                                     "kind": "NestedExpression",
                                                                     "expression": {
-                                                                      "kind": "InfixOperator",
-                                                                      "lhs": {
-                                                                        "kind": "SyntaxElementReference",
-                                                                        "syntaxElement": "gsd_num_quant_regions_minus1",
-                                                                        "subscripts": [
-                                                                          {
-                                                                            "kind": "LocalVariableReference",
-                                                                            "name": "i"
-                                                                          },
-                                                                          {
-                                                                            "kind": "LocalVariableReference",
-                                                                            "name": "c"
-                                                                          }
-                                                                        ]
-                                                                      },
-                                                                      "op": "+",
-                                                                      "rhs": {
-                                                                        "kind": "Number",
-                                                                        "value": 1
-                                                                      }
+                                                                      "kind": "SyntaxElementReference",
+                                                                      "syntaxElement": "gsd_num_quant_regions_minus1",
+                                                                      "subscripts": [
+                                                                        {
+                                                                          "kind": "LocalVariableReference",
+                                                                          "name": "i"
+                                                                        },
+                                                                        {
+                                                                          "kind": "LocalVariableReference",
+                                                                          "name": "c"
+                                                                        }
+                                                                      ]
                                                                     }
                                                                   }
                                                                 },
@@ -46042,7 +46051,7 @@ export const semanticModel = {
               "fixedValue": null
             },
             {
-              "name": "gsd_scale_same_num_quant_regions_minus1_flag",
+              "name": "gsd_scale_same_num_quant_regions_flag",
               "subscriptNames": [],
               "descriptor": "u",
               "argument": 1,
@@ -46154,7 +46163,7 @@ export const semanticModel = {
               "name": "gsd_scale_quant_region_transition_point_delta",
               "subscriptNames": [
                 "i",
-                "j"
+                "m"
               ],
               "descriptor": "ue",
               "argument": "v",
@@ -46170,7 +46179,7 @@ export const semanticModel = {
               "name": "gsd_scale_region_step_size",
               "subscriptNames": [
                 "i",
-                "j"
+                "m"
               ],
               "descriptor": "fl",
               "argument": 32,
@@ -46239,8 +46248,11 @@ export const semanticModel = {
               "subscriptNames": [],
               "descriptor": "ue",
               "argument": "v",
-              "hasInferredValue": false,
-              "inferredValueExpression": null,
+              "hasInferredValue": true,
+              "inferredValueExpression": {
+                "kind": "Number",
+                "value": 0
+              },
               "hasBitDepth": false,
               "bitDepthExpression": null,
               "hasLeaveProcess": false,
@@ -46304,7 +46316,7 @@ export const semanticModel = {
               "fixedValue": null
             },
             {
-              "name": "gsd_sh_same_num_quant_regions_minus1_flag",
+              "name": "gsd_sh_same_num_quant_regions_flag",
               "subscriptNames": [],
               "descriptor": "u",
               "argument": 1,
@@ -46455,7 +46467,7 @@ export const semanticModel = {
                 "kind": "ExpressionStatement",
                 "expression": {
                   "kind": "Code",
-                  "syntaxElement": "gshp_sh_mapping_method",
+                  "syntaxElement": "gshp_sh_explicit_mapping_flag",
                   "subscripts": []
                 }
               },
@@ -46466,13 +46478,13 @@ export const semanticModel = {
                     "kind": "InfixOperator",
                     "lhs": {
                       "kind": "SyntaxElementReference",
-                      "syntaxElement": "gshp_sh_mapping_method",
+                      "syntaxElement": "gshp_sh_explicit_mapping_flag",
                       "subscripts": []
                     },
                     "op": "==",
                     "rhs": {
                       "kind": "Number",
-                      "value": 2
+                      "value": 1
                     }
                   },
                   {
@@ -46516,10 +46528,10 @@ export const semanticModel = {
           "afterStructureBody": null,
           "elements": [
             {
-              "name": "gshp_sh_mapping_method",
+              "name": "gshp_sh_explicit_mapping_flag",
               "subscriptNames": [],
-              "descriptor": "ue",
-              "argument": "v",
+              "descriptor": "u",
+              "argument": 1,
               "hasInferredValue": false,
               "inferredValueExpression": null,
               "hasBitDepth": false,
@@ -47038,26 +47050,9 @@ export const semanticModel = {
                               "kind": "IfStatement",
                               "args": [
                                 {
-                                  "kind": "InfixOperator",
-                                  "lhs": {
-                                    "kind": "InfixOperator",
-                                    "lhs": {
-                                      "kind": "SyntaxElementReference",
-                                      "syntaxElement": "gshp_sh_mapping_method",
-                                      "subscripts": []
-                                    },
-                                    "op": "!=",
-                                    "rhs": {
-                                      "kind": "Number",
-                                      "value": 2
-                                    }
-                                  },
-                                  "op": "&&",
-                                  "rhs": {
-                                    "kind": "SyntaxElementReference",
-                                    "syntaxElement": "gsht_dimension_reduction_enable_flag",
-                                    "subscripts": []
-                                  }
+                                  "kind": "SyntaxElementReference",
+                                  "syntaxElement": "gsht_dimension_reduction_enable_flag",
+                                  "subscripts": []
                                 },
                                 {
                                   "kind": "CompoundStatement",
@@ -47074,8 +47069,89 @@ export const semanticModel = {
                                           }
                                         ]
                                       }
+                                    },
+                                    {
+                                      "kind": "ExpressionStatement",
+                                      "expression": {
+                                        "kind": "AssignmentOperator",
+                                        "lhs": {
+                                          "kind": "GlobalVariableReference",
+                                          "name": "KltSize",
+                                          "subscripts": [
+                                            {
+                                              "kind": "LocalVariableReference",
+                                              "name": "i"
+                                            }
+                                          ]
+                                        },
+                                        "op": "=",
+                                        "rhs": {
+                                          "kind": "InfixOperator",
+                                          "lhs": {
+                                            "kind": "SyntaxElementReference",
+                                            "syntaxElement": "gsht_num_retained_components_minus1",
+                                            "subscripts": [
+                                              {
+                                                "kind": "LocalVariableReference",
+                                                "name": "i"
+                                              }
+                                            ]
+                                          },
+                                          "op": "+",
+                                          "rhs": {
+                                            "kind": "Number",
+                                            "value": 1
+                                          }
+                                        }
+                                      }
                                     }
                                   ]
+                                },
+                                {
+                                  "kind": "ExpressionStatement",
+                                  "expression": {
+                                    "kind": "AssignmentOperator",
+                                    "lhs": {
+                                      "kind": "GlobalVariableReference",
+                                      "name": "KltSize",
+                                      "subscripts": [
+                                        {
+                                          "kind": "LocalVariableReference",
+                                          "name": "i"
+                                        }
+                                      ]
+                                    },
+                                    "op": "=",
+                                    "rhs": {
+                                      "kind": "InfixOperator",
+                                      "lhs": {
+                                        "kind": "Number",
+                                        "value": 3
+                                      },
+                                      "op": "*",
+                                      "rhs": {
+                                        "kind": "NestedExpression",
+                                        "expression": {
+                                          "kind": "InfixOperator",
+                                          "lhs": {
+                                            "kind": "SyntaxElementReference",
+                                            "syntaxElement": "gsht_tr_row_size_minus1",
+                                            "subscripts": [
+                                              {
+                                                "kind": "LocalVariableReference",
+                                                "name": "i"
+                                              }
+                                            ]
+                                          },
+                                          "op": "+",
+                                          "rhs": {
+                                            "kind": "Number",
+                                            "value": 1
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
                                 }
                               ]
                             },
@@ -47232,33 +47308,14 @@ export const semanticModel = {
                                   },
                                   "op": "<",
                                   "rhs": {
-                                    "kind": "InfixOperator",
-                                    "lhs": {
-                                      "kind": "Number",
-                                      "value": 3
-                                    },
-                                    "op": "*",
-                                    "rhs": {
-                                      "kind": "NestedExpression",
-                                      "expression": {
-                                        "kind": "InfixOperator",
-                                        "lhs": {
-                                          "kind": "SyntaxElementReference",
-                                          "syntaxElement": "gsht_tr_row_size_minus1",
-                                          "subscripts": [
-                                            {
-                                              "kind": "LocalVariableReference",
-                                              "name": "i"
-                                            }
-                                          ]
-                                        },
-                                        "op": "+",
-                                        "rhs": {
-                                          "kind": "Number",
-                                          "value": 1
-                                        }
+                                    "kind": "GlobalVariableReference",
+                                    "name": "KltSize",
+                                    "subscripts": [
+                                      {
+                                        "kind": "LocalVariableReference",
+                                        "name": "i"
                                       }
-                                    }
+                                    ]
                                   }
                                 },
                                 "iteration": {
@@ -48055,6 +48112,70 @@ export const semanticModel = {
               "argument": 32,
               "hasInferredValue": false,
               "inferredValueExpression": null,
+              "hasBitDepth": false,
+              "bitDepthExpression": null,
+              "hasLeaveProcess": false,
+              "leaveProcessBody": null,
+              "fixedValue": null
+            }
+          ]
+        },
+        {
+          "namespace": "v3c",
+          "name": "gs_geometry_prediction",
+          "abbreviation": "gsgp",
+          "args": [],
+          "hasState": true,
+          "parseBody": {
+            "kind": "CompoundStatement",
+            "statements": [
+              {
+                "kind": "ExpressionStatement",
+                "expression": {
+                  "kind": "Code",
+                  "syntaxElement": "gs_geometry_prediction_enable_flag",
+                  "subscripts": []
+                }
+              },
+              {
+                "kind": "ExpressionStatement",
+                "expression": {
+                  "kind": "Code",
+                  "syntaxElement": "gs_geometry_prediction_segment_val",
+                  "subscripts": []
+                }
+              }
+            ]
+          },
+          "beforeStructureBody": null,
+          "afterStructureBody": null,
+          "elements": [
+            {
+              "name": "gs_geometry_prediction_enable_flag",
+              "subscriptNames": [],
+              "descriptor": "u",
+              "argument": 1,
+              "hasInferredValue": true,
+              "inferredValueExpression": {
+                "kind": "Number",
+                "value": 0
+              },
+              "hasBitDepth": false,
+              "bitDepthExpression": null,
+              "hasLeaveProcess": false,
+              "leaveProcessBody": null,
+              "fixedValue": null
+            },
+            {
+              "name": "gs_geometry_prediction_segment_val",
+              "subscriptNames": [],
+              "descriptor": "ue",
+              "argument": "v",
+              "hasInferredValue": true,
+              "inferredValueExpression": {
+                "kind": "Number",
+                "value": 1
+              },
               "hasBitDepth": false,
               "bitDepthExpression": null,
               "hasLeaveProcess": false,

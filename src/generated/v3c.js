@@ -21470,8 +21470,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -21757,8 +21760,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 4,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -21852,8 +21858,11 @@ export const structures = [
         ],
         "descriptor": "i",
         "argument": 16,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 214
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -21867,8 +21876,11 @@ export const structures = [
         ],
         "descriptor": "i",
         "argument": 16,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 214
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -21882,8 +21894,11 @@ export const structures = [
         ],
         "descriptor": "i",
         "argument": 16,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 214
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -21897,8 +21912,19 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 16,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "InfixOperator",
+          "lhs": {
+            "kind": "Number",
+            "value": 216
+          },
+          "op": "-",
+          "rhs": {
+            "kind": "Number",
+            "value": 1
+          }
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -21927,8 +21953,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -21942,8 +21971,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -21957,8 +21989,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -21972,8 +22007,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -21987,8 +22025,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -22002,8 +22043,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -22032,8 +22076,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 16,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -22062,8 +22109,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 8,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -22077,8 +22127,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 16,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 1
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -22107,8 +22160,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 16,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -23647,8 +23703,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -23662,8 +23721,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -23677,8 +23739,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -23692,8 +23757,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -30594,7 +30662,7 @@ export const structures = [
           "kind": "ExpressionStatement",
           "expression": {
             "kind": "Code",
-            "syntaxElement": "aaps_vpcc_gs_sh_property_present_flag",
+            "syntaxElement": "aaps_vpcc_gs_sh_mapping_present_flag",
             "subscripts": []
           }
         },
@@ -30602,7 +30670,7 @@ export const structures = [
           "kind": "ExpressionStatement",
           "expression": {
             "kind": "Code",
-            "syntaxElement": "aaps_vpcc_gs_pred_enable_flag",
+            "syntaxElement": "aaps_vpcc_gs_sh_prediction_enable_flag",
             "subscripts": []
           }
         },
@@ -30677,14 +30745,14 @@ export const structures = [
           "args": [
             {
               "kind": "SyntaxElementReference",
-              "syntaxElement": "aaps_vpcc_gs_sh_property_present_flag",
+              "syntaxElement": "aaps_vpcc_gs_sh_mapping_present_flag",
               "subscripts": []
             },
             {
               "kind": "ExpressionStatement",
               "expression": {
                 "kind": "SyntaxStructureReference",
-                "syntaxStructure": "gs_spherical_harmonics_property",
+                "syntaxStructure": "gs_sh_mapping",
                 "arguments": []
               }
             }
@@ -30695,14 +30763,14 @@ export const structures = [
           "args": [
             {
               "kind": "SyntaxElementReference",
-              "syntaxElement": "aaps_vpcc_gs_pred_enable_flag",
+              "syntaxElement": "aaps_vpcc_gs_sh_prediction_enable_flag",
               "subscripts": []
             },
             {
               "kind": "ExpressionStatement",
               "expression": {
                 "kind": "SyntaxStructureReference",
-                "syntaxStructure": "gs_prediction",
+                "syntaxStructure": "gs_sh_prediction",
                 "arguments": []
               }
             }
@@ -30771,30 +30839,46 @@ export const structures = [
               "subscripts": []
             },
             {
-              "kind": "WhileStatement",
-              "condition": {
-                "kind": "FreeFunctionReference",
-                "name": "more_rbsp_data",
-                "arguments": []
-              },
-              "statement": {
-                "kind": "ExpressionStatement",
-                "expression": {
-                  "kind": "Code",
-                  "syntaxElement": "aaps_vpcc_gs_extension_data_bit",
-                  "subscripts": []
-                }
+              "kind": "ExpressionStatement",
+              "expression": {
+                "kind": "Code",
+                "syntaxElement": "aaps_vpcc_gs_reserved_data_bytes_length",
+                "subscripts": []
               }
             }
           ]
         },
         {
-          "kind": "ExpressionStatement",
-          "expression": {
-            "kind": "SyntaxStructureReference",
-            "syntaxStructure": "byte_alignment",
-            "arguments": []
-          }
+          "kind": "IfStatement",
+          "args": [
+            {
+              "kind": "InfixOperator",
+              "lhs": {
+                "kind": "SyntaxElementReference",
+                "syntaxElement": "aaps_vpcc_gs_reserved_data_bytes_length",
+                "subscripts": []
+              },
+              "op": ">",
+              "rhs": {
+                "kind": "Number",
+                "value": 0
+              }
+            },
+            {
+              "kind": "CompoundStatement",
+              "statements": [
+                {
+                  "kind": "CodeArray",
+                  "syntaxElement": "aaps_vpcc_gs_reserved_data_byte",
+                  "sizeExpression": {
+                    "kind": "SyntaxElementReference",
+                    "syntaxElement": "aaps_vpcc_gs_reserved_data_bytes_length",
+                    "subscripts": []
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -31025,7 +31109,7 @@ export const structures = [
         "fixedValue": null
       },
       {
-        "name": "aaps_vpcc_gs_sh_property_present_flag",
+        "name": "aaps_vpcc_gs_sh_mapping_present_flag",
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
@@ -31038,7 +31122,7 @@ export const structures = [
         "fixedValue": null
       },
       {
-        "name": "aaps_vpcc_gs_pred_enable_flag",
+        "name": "aaps_vpcc_gs_sh_prediction_enable_flag",
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
@@ -31094,8 +31178,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -31132,10 +31219,28 @@ export const structures = [
         "fixedValue": null
       },
       {
-        "name": "aaps_vpcc_gs_extension_data_bit",
+        "name": "aaps_vpcc_gs_reserved_data_bytes_length",
         "subscriptNames": [],
+        "descriptor": "ue",
+        "argument": "v",
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
+        "hasBitDepth": false,
+        "bitDepthExpression": null,
+        "hasLeaveProcess": false,
+        "leaveProcessBody": null,
+        "fixedValue": null
+      },
+      {
+        "name": "aaps_vpcc_gs_reserved_data_byte",
+        "subscriptNames": [
+          "i"
+        ],
         "descriptor": "u",
-        "argument": 1,
+        "argument": 8,
         "hasInferredValue": false,
         "inferredValueExpression": null,
         "hasBitDepth": false,
@@ -32686,7 +32791,7 @@ export const structures = [
                                                   "kind": "ExpressionStatement",
                                                   "expression": {
                                                     "kind": "Code",
-                                                    "syntaxElement": "gsd_num_quant_regions_minus1",
+                                                    "syntaxElement": "gsd_sh_num_quant_regions_minus1",
                                                     "subscripts": [
                                                       {
                                                         "kind": "LocalVariableReference",
@@ -32705,7 +32810,7 @@ export const structures = [
                                                     "kind": "AssignmentOperator",
                                                     "lhs": {
                                                       "kind": "SyntaxElementReference",
-                                                      "syntaxElement": "gsd_num_quant_regions_minus1",
+                                                      "syntaxElement": "gsd_sh_num_quant_regions_minus1",
                                                       "subscripts": [
                                                         {
                                                           "kind": "LocalVariableReference",
@@ -32720,7 +32825,7 @@ export const structures = [
                                                     "op": "=",
                                                     "rhs": {
                                                       "kind": "SyntaxElementReference",
-                                                      "syntaxElement": "gsd_num_quant_regions_minus1",
+                                                      "syntaxElement": "gsd_sh_num_quant_regions_minus1",
                                                       "subscripts": [
                                                         {
                                                           "kind": "Number",
@@ -32741,7 +32846,7 @@ export const structures = [
                                               "args": [
                                                 {
                                                   "kind": "SyntaxElementReference",
-                                                  "syntaxElement": "gsd_num_quant_regions_minus1",
+                                                  "syntaxElement": "gsd_sh_num_quant_regions_minus1",
                                                   "subscripts": [
                                                     {
                                                       "kind": "LocalVariableReference",
@@ -32832,7 +32937,7 @@ export const structures = [
                                                             "op": "<",
                                                             "rhs": {
                                                               "kind": "SyntaxElementReference",
-                                                              "syntaxElement": "gsd_num_quant_regions_minus1",
+                                                              "syntaxElement": "gsd_sh_num_quant_regions_minus1",
                                                               "subscripts": [
                                                                 {
                                                                   "kind": "LocalVariableReference",
@@ -32857,7 +32962,7 @@ export const structures = [
                                                             "kind": "ExpressionStatement",
                                                             "expression": {
                                                               "kind": "Code",
-                                                              "syntaxElement": "gsd_quant_region_transition_point_delta",
+                                                              "syntaxElement": "gsd_sh_quant_region_transition_point_delta",
                                                               "subscripts": [
                                                                 {
                                                                   "kind": "LocalVariableReference",
@@ -32898,7 +33003,7 @@ export const structures = [
                                                             "op": "<",
                                                             "rhs": {
                                                               "kind": "SyntaxElementReference",
-                                                              "syntaxElement": "gsd_num_quant_regions_minus1",
+                                                              "syntaxElement": "gsd_sh_num_quant_regions_minus1",
                                                               "subscripts": [
                                                                 {
                                                                   "kind": "LocalVariableReference",
@@ -32925,7 +33030,7 @@ export const structures = [
                                                               "kind": "AssignmentOperator",
                                                               "lhs": {
                                                                 "kind": "SyntaxElementReference",
-                                                                "syntaxElement": "gsd_quant_region_transition_point_delta",
+                                                                "syntaxElement": "gsd_sh_quant_region_transition_point_delta",
                                                                 "subscripts": [
                                                                   {
                                                                     "kind": "LocalVariableReference",
@@ -32944,7 +33049,7 @@ export const structures = [
                                                               "op": "=",
                                                               "rhs": {
                                                                 "kind": "SyntaxElementReference",
-                                                                "syntaxElement": "gsd_quant_region_transition_point_delta",
+                                                                "syntaxElement": "gsd_sh_quant_region_transition_point_delta",
                                                                 "subscripts": [
                                                                   {
                                                                     "kind": "Number",
@@ -33043,7 +33148,7 @@ export const structures = [
                                                               "kind": "NestedExpression",
                                                               "expression": {
                                                                 "kind": "SyntaxElementReference",
-                                                                "syntaxElement": "gsd_num_quant_regions_minus1",
+                                                                "syntaxElement": "gsd_sh_num_quant_regions_minus1",
                                                                 "subscripts": [
                                                                   {
                                                                     "kind": "LocalVariableReference",
@@ -33069,7 +33174,7 @@ export const structures = [
                                                             "kind": "ExpressionStatement",
                                                             "expression": {
                                                               "kind": "Code",
-                                                              "syntaxElement": "gsd_region_step_size",
+                                                              "syntaxElement": "gsd_sh_region_step_size",
                                                               "subscripts": [
                                                                 {
                                                                   "kind": "LocalVariableReference",
@@ -33112,7 +33217,7 @@ export const structures = [
                                                               "kind": "NestedExpression",
                                                               "expression": {
                                                                 "kind": "SyntaxElementReference",
-                                                                "syntaxElement": "gsd_num_quant_regions_minus1",
+                                                                "syntaxElement": "gsd_sh_num_quant_regions_minus1",
                                                                 "subscripts": [
                                                                   {
                                                                     "kind": "LocalVariableReference",
@@ -33140,7 +33245,7 @@ export const structures = [
                                                               "kind": "AssignmentOperator",
                                                               "lhs": {
                                                                 "kind": "SyntaxElementReference",
-                                                                "syntaxElement": "gsd_region_step_size",
+                                                                "syntaxElement": "gsd_sh_region_step_size",
                                                                 "subscripts": [
                                                                   {
                                                                     "kind": "LocalVariableReference",
@@ -33159,7 +33264,7 @@ export const structures = [
                                                               "op": "=",
                                                               "rhs": {
                                                                 "kind": "SyntaxElementReference",
-                                                                "syntaxElement": "gsd_region_step_size",
+                                                                "syntaxElement": "gsd_sh_region_step_size",
                                                                 "subscripts": [
                                                                   {
                                                                     "kind": "Number",
@@ -33212,8 +33317,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33255,8 +33363,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33268,8 +33379,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33281,8 +33395,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33324,8 +33441,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33337,8 +33457,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33398,8 +33521,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33491,8 +33617,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33530,8 +33659,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33589,8 +33721,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33602,8 +33737,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33615,8 +33753,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33628,8 +33769,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33641,8 +33785,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33654,8 +33801,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -33695,7 +33845,7 @@ export const structures = [
         "fixedValue": null
       },
       {
-        "name": "gsd_num_quant_regions_minus1",
+        "name": "gsd_sh_num_quant_regions_minus1",
         "subscriptNames": [
           "i",
           "c"
@@ -33714,7 +33864,7 @@ export const structures = [
         "fixedValue": null
       },
       {
-        "name": "gsd_quant_region_transition_point_delta",
+        "name": "gsd_sh_quant_region_transition_point_delta",
         "subscriptNames": [
           "i",
           "c",
@@ -33731,7 +33881,7 @@ export const structures = [
         "fixedValue": null
       },
       {
-        "name": "gsd_region_step_size",
+        "name": "gsd_sh_region_step_size",
         "subscriptNames": [
           "i",
           "c",
@@ -33751,8 +33901,8 @@ export const structures = [
   },
   {
     "namespace": "v3c",
-    "name": "gs_spherical_harmonics_property",
-    "abbreviation": "gshp",
+    "name": "gs_sh_mapping",
+    "abbreviation": "gshm",
     "args": [],
     "hasState": true,
     "parseBody": {
@@ -33762,7 +33912,7 @@ export const structures = [
           "kind": "ExpressionStatement",
           "expression": {
             "kind": "Code",
-            "syntaxElement": "gshp_sh_explicit_mapping_flag",
+            "syntaxElement": "gshm_sh_explicit_mapping_flag",
             "subscripts": []
           }
         },
@@ -33773,7 +33923,7 @@ export const structures = [
               "kind": "InfixOperator",
               "lhs": {
                 "kind": "SyntaxElementReference",
-                "syntaxElement": "gshp_sh_explicit_mapping_flag",
+                "syntaxElement": "gshm_sh_explicit_mapping_flag",
                 "subscripts": []
               },
               "op": "==",
@@ -33789,20 +33939,20 @@ export const structures = [
                   "kind": "ExpressionStatement",
                   "expression": {
                     "kind": "Code",
-                    "syntaxElement": "gshp_total_coded_components_minus1",
+                    "syntaxElement": "gshm_total_coded_components_minus1",
                     "subscripts": []
                   }
                 },
                 {
                   "kind": "CodeArray",
-                  "syntaxElement": "gshp_sh_mapping_table",
+                  "syntaxElement": "gshm_sh_mapping_table",
                   "sizeExpression": {
                     "kind": "NestedExpression",
                     "expression": {
                       "kind": "InfixOperator",
                       "lhs": {
                         "kind": "SyntaxElementReference",
-                        "syntaxElement": "gshp_total_coded_components_minus1",
+                        "syntaxElement": "gshm_total_coded_components_minus1",
                         "subscripts": []
                       },
                       "op": "+",
@@ -33823,7 +33973,7 @@ export const structures = [
     "afterStructureBody": null,
     "elements": [
       {
-        "name": "gshp_sh_explicit_mapping_flag",
+        "name": "gshm_sh_explicit_mapping_flag",
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
@@ -33836,7 +33986,7 @@ export const structures = [
         "fixedValue": null
       },
       {
-        "name": "gshp_total_coded_components_minus1",
+        "name": "gshm_total_coded_components_minus1",
         "subscriptNames": [],
         "descriptor": "u",
         "argument": "v",
@@ -33877,7 +34027,7 @@ export const structures = [
         "fixedValue": null
       },
       {
-        "name": "gshp_sh_mapping_table",
+        "name": "gshm_sh_mapping_table",
         "subscriptNames": [
           "m"
         ],
@@ -33911,7 +34061,7 @@ export const structures = [
   },
   {
     "namespace": "v3c",
-    "name": "gs_prediction",
+    "name": "gs_sh_prediction",
     "abbreviation": "gsp",
     "args": [],
     "hasState": true,
@@ -34097,8 +34247,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -34127,7 +34280,7 @@ export const structures = [
           "j"
         ],
         "descriptor": "u",
-        "argument": 4,
+        "argument": "v",
         "hasInferredValue": false,
         "inferredValueExpression": null,
         "hasBitDepth": true,
@@ -34832,7 +34985,7 @@ export const structures = [
               "kind": "LocalVariableReference",
               "name": "k"
             },
-            "op": "<=",
+            "op": "<",
             "rhs": {
               "kind": "GlobalVariableReference",
               "name": "NumShCoeffs",
@@ -34894,8 +35047,11 @@ export const structures = [
         "subscriptNames": [],
         "descriptor": "u",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": true,
         "bitDepthExpression": {
           "kind": "FreeFunctionReference",
@@ -35428,17 +35584,32 @@ export const structures = [
           "kind": "ExpressionStatement",
           "expression": {
             "kind": "Code",
-            "syntaxElement": "gs_geometry_prediction_enable_flag",
+            "syntaxElement": "gsgp_enable_flag",
             "subscripts": []
           }
         },
         {
-          "kind": "ExpressionStatement",
-          "expression": {
-            "kind": "Code",
-            "syntaxElement": "gs_geometry_prediction_segment_val",
-            "subscripts": []
-          }
+          "kind": "IfStatement",
+          "args": [
+            {
+              "kind": "SyntaxElementReference",
+              "syntaxElement": "gsgp_enable_flag",
+              "subscripts": []
+            },
+            {
+              "kind": "CompoundStatement",
+              "statements": [
+                {
+                  "kind": "ExpressionStatement",
+                  "expression": {
+                    "kind": "Code",
+                    "syntaxElement": "gsgp_segment_size_minus1",
+                    "subscripts": []
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -35446,7 +35617,7 @@ export const structures = [
     "afterStructureBody": null,
     "elements": [
       {
-        "name": "gs_geometry_prediction_enable_flag",
+        "name": "gsgp_enable_flag",
         "subscriptNames": [],
         "descriptor": "u",
         "argument": 1,
@@ -35462,14 +35633,14 @@ export const structures = [
         "fixedValue": null
       },
       {
-        "name": "gs_geometry_prediction_segment_val",
+        "name": "gsgp_segment_size_minus1",
         "subscriptNames": [],
         "descriptor": "ue",
         "argument": "v",
         "hasInferredValue": true,
         "inferredValueExpression": {
           "kind": "Number",
-          "value": 1
+          "value": 0
         },
         "hasBitDepth": false,
         "bitDepthExpression": null,
@@ -35907,8 +36078,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -35923,8 +36097,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -35939,8 +36116,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 32,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 216
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -35955,8 +36135,11 @@ export const structures = [
         ],
         "descriptor": "i",
         "argument": 32,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -36290,8 +36473,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -36305,8 +36491,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 2,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -36320,8 +36509,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 2,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -36335,8 +36527,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 3,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -36657,8 +36852,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -36672,8 +36870,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -36687,8 +36888,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 5,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -36702,8 +36906,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 8,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -37248,8 +37455,11 @@ export const structures = [
         ],
         "descriptor": "ue",
         "argument": "v",
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -37264,8 +37474,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 1,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -37280,8 +37493,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 5,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -37296,8 +37512,11 @@ export const structures = [
         ],
         "descriptor": "u",
         "argument": 8,
-        "hasInferredValue": false,
-        "inferredValueExpression": null,
+        "hasInferredValue": true,
+        "inferredValueExpression": {
+          "kind": "Number",
+          "value": 0
+        },
         "hasBitDepth": false,
         "bitDepthExpression": null,
         "hasLeaveProcess": false,
@@ -38810,8 +39029,8 @@ export const structureModels = {
   'atlas_camera_parameters': structures[80],
   'aaps_vpcc_gs_extension': structures[81],
   'gs_dequantization': structures[82],
-  'gs_spherical_harmonics_property': structures[83],
-  'gs_prediction': structures[84],
+  'gs_sh_mapping': structures[83],
+  'gs_sh_prediction': structures[84],
   'gs_sh_transform': structures[85],
   'gs_scale_transform': structures[86],
   'gs_geometry_prediction': structures[87],
@@ -41149,59 +41368,59 @@ export class gs_dequantization {
   }
 }
 
-export class gs_spherical_harmonics_property {
+export class gs_sh_mapping {
   constructor(state = {}) {
     this.state = { ...state };
   }
 
   static model() {
-    return structureModels['gs_spherical_harmonics_property'];
+    return structureModels['gs_sh_mapping'];
   }
 
   parse(ctx, ...args) {
     ensureParserHooks(ctx);
-    parseStructure(gs_spherical_harmonics_property.model(), this.state, ctx, ...args);
+    parseStructure(gs_sh_mapping.model(), this.state, ctx, ...args);
     return this;
   }
 
   format(ctx, ...args) {
-    return formatStructure(gs_spherical_harmonics_property.model(), this.state, ctx, ...args);
+    return formatStructure(gs_sh_mapping.model(), this.state, ctx, ...args);
   }
 
   print(ctx, ...args) {
-    return printStructure(gs_spherical_harmonics_property.model(), this.state, ctx, ...args);
+    return printStructure(gs_sh_mapping.model(), this.state, ctx, ...args);
   }
 
   countBits(ctx, ...args) {
-    return countStructureBits(gs_spherical_harmonics_property.model(), this.state, ctx, ...args);
+    return countStructureBits(gs_sh_mapping.model(), this.state, ctx, ...args);
   }
 }
 
-export class gs_prediction {
+export class gs_sh_prediction {
   constructor(state = {}) {
     this.state = { ...state };
   }
 
   static model() {
-    return structureModels['gs_prediction'];
+    return structureModels['gs_sh_prediction'];
   }
 
   parse(ctx, ...args) {
     ensureParserHooks(ctx);
-    parseStructure(gs_prediction.model(), this.state, ctx, ...args);
+    parseStructure(gs_sh_prediction.model(), this.state, ctx, ...args);
     return this;
   }
 
   format(ctx, ...args) {
-    return formatStructure(gs_prediction.model(), this.state, ctx, ...args);
+    return formatStructure(gs_sh_prediction.model(), this.state, ctx, ...args);
   }
 
   print(ctx, ...args) {
-    return printStructure(gs_prediction.model(), this.state, ctx, ...args);
+    return printStructure(gs_sh_prediction.model(), this.state, ctx, ...args);
   }
 
   countBits(ctx, ...args) {
-    return countStructureBits(gs_prediction.model(), this.state, ctx, ...args);
+    return countStructureBits(gs_sh_prediction.model(), this.state, ctx, ...args);
   }
 }
 
@@ -41597,8 +41816,8 @@ export const structureParsers = {
   'atlas_camera_parameters': (ctx, ...args) => new atlas_camera_parameters().parse(ctx, ...args),
   'aaps_vpcc_gs_extension': (ctx, ...args) => new aaps_vpcc_gs_extension().parse(ctx, ...args),
   'gs_dequantization': (ctx, ...args) => new gs_dequantization().parse(ctx, ...args),
-  'gs_spherical_harmonics_property': (ctx, ...args) => new gs_spherical_harmonics_property().parse(ctx, ...args),
-  'gs_prediction': (ctx, ...args) => new gs_prediction().parse(ctx, ...args),
+  'gs_sh_mapping': (ctx, ...args) => new gs_sh_mapping().parse(ctx, ...args),
+  'gs_sh_prediction': (ctx, ...args) => new gs_sh_prediction().parse(ctx, ...args),
   'gs_sh_transform': (ctx, ...args) => new gs_sh_transform().parse(ctx, ...args),
   'gs_scale_transform': (ctx, ...args) => new gs_scale_transform().parse(ctx, ...args),
   'gs_geometry_prediction': (ctx, ...args) => new gs_geometry_prediction().parse(ctx, ...args),

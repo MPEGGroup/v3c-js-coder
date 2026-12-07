@@ -50,8 +50,9 @@ export class BitstreamReader {
       throw new RangeError('Read past end of bitstream');
     }
 
-    const byteOffset = this.bitPosition >> 3;
-    const bitOffset = 7 - (this.bitPosition & 7);
+    // Bitwise operators are 32-bit; positions reach 2^31 for files over 256 MiB.
+    const byteOffset = Math.floor(this.bitPosition / 8);
+    const bitOffset = 7 - (this.bitPosition % 8);
     const value = (this.buffer[byteOffset] >> bitOffset) & 1;
     this.bitPosition += 1;
     return value;

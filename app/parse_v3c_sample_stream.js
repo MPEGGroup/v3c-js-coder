@@ -196,8 +196,12 @@ function formatValue(value, name = '', element = null) {
     }
 
     const rounded = Object.is(value, -0) ? 0 : value;
-    if (element && element.descriptor === 'fl') {
+    if (element && element.descriptor === 'fl' && element.argument === 32) {
       return formatFloat32Shortest(rounded);
+    }
+
+    if (element && element.descriptor === 'fl') {
+      return String(rounded);
     }
 
     return rounded.toFixed(8).replace(/0+$/, '').replace(/\.$/, '');

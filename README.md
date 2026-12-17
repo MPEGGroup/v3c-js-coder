@@ -10,7 +10,8 @@ Current status:
 Fixture-driven testing:
 - app/parse_v3c_sample_stream.js mirrors the C++ sample-stream parser app and
   emits a detailed line-by-line dump for a V3C sample stream and can write a
-  sibling .txt file beside the input bitstream.
+  sibling .txt file beside the input bitstream. It parses atlas SEI NAL units
+  and validates their payload boundaries.
 - test/cb01_smoke.test.js reads ../conformance_bitstream/CB01.bit and
   ../conformance_bitstream/CB01.bit.txt to validate selected parser paths.
 - test/cb01_print_details.test.js renders a detailed JS dump for CB01 and

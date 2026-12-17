@@ -196,7 +196,7 @@ function executeStatement(statement, scope) {
             endBit,
           },
         );
-        runLeaveProcess(element, scope);
+        runLeaveProcess(element, scope, [i]);
       }
       return;
     }
@@ -240,9 +240,7 @@ function evaluateExpression(expression, scope) {
     case 'NestedExpression':
       return evaluateExpression(expression.expression, scope);
     case 'LocalVariableReference':
-      return Object.prototype.hasOwnProperty.call(scope.locals, expression.name)
-        ? scope.locals[expression.name]
-        : 0;
+      return readLocalVariable(expression.name, scope);
     case 'ArgumentReference': {
       return Object.prototype.hasOwnProperty.call(scope.argValues, expression.name)
         ? scope.argValues[expression.name]
@@ -403,6 +401,14 @@ function invokeFreeFunction(expression, scope) {
     return Math.log2(value);
   }
 
+  if (name === 'BlockCnt') {
+    const blockSize = toNumber(readGlobalVariableValue({ name: 'BSize', subscripts: [] }, scope));
+    if (!(blockSize > 0)) {
+      throw new RangeError('BlockCnt requires BSize to be set');
+    }
+    return Math.ceil(toNumber(args[0]) / blockSize) * Math.ceil(toNumber(args[1]) / blockSize);
+  }
+
   if (name === 'Min') {
     return Math.min(...args.map((value) => toNumber(value)));
   }
@@ -419,6 +425,8 @@ function invokeFreeFunction(expression, scope) {
       ? scope.globals.__rbsp_payload_limit_bit
       : null;
     scope.globals.__rbsp_payload_limit_bit = payloadLimitBit;
+    // Only payloads decoded by a syntax structure must match their declared size exactly.
+    let parsedStructure = false;
 
     if (typeof scope.hooks.onRbsp === 'function') {
       scope.hooks.onRbsp(scope.ctx, ...args);
@@ -426,6 +434,9 @@ function invokeFreeFunction(expression, scope) {
       const nalUnitType = toNumber(scope.globals.__syntax__nal_unit_type);
 
       if (typeof scope.hooks.invokeStructure === 'function') {
+        parsedStructure = [48, 49, 50, 36, 47, 37].includes(nalUnitType)
+          || (nalUnitType >= 43 && nalUnitType <= 46)
+          || nalUnitType <= 29;
         if (nalUnitType === 48) {
           scope.hooks.invokeStructure('common_atlas_sequence_parameter_set_rbsp', scope.ctx);
         } else if (nalUnitType === 49 || nalUnitType === 50) {
@@ -466,9 +477,10 @@ function invokeFreeFunction(expression, scope) {
     }
 
     const endBit = scope.ctx.reader.position();
-    if (endBit < payloadLimitBit) {
-      scope.ctx.reader.seek(payloadLimitBit);
-    } else if (endBit > payloadLimitBit) {
+    if (endBit !== payloadLimitBit) {
+      if (parsedStructure) {
+        throw new RangeError(`NAL unit type ${scope.globals.__syntax__nal_unit_type} payload ${endBit < payloadLimitBit ? 'under' : 'over'}-consumed: parsed ${endBit - startBit} bits, declared ${payloadBytes * 8} bits`);
+      }
       scope.ctx.reader.seek(payloadLimitBit);
     }
 
@@ -677,8 +689,20 @@ function executeCodeExpression(expression, scope) {
   const value = parseElement(element, scope, { allowInferred: false });
   const endBit = scope.ctx.reader.position();
   writeElementValue(element.name, expression.subscripts || [], value, scope, { element, startBit, endBit });
-  runLeaveProcess(element, scope);
+  runLeaveProcess(
+    element,
+    scope,
+    (expression.subscripts || []).map((subscript) => toNumber(evaluateExpression(subscript, scope))),
+  );
   return value;
+}
+
+// Leave processes may name a structure parameter as a local variable (e.g. patchIdx in pdu_2d_size_x_minus1).
+function readLocalVariable(name, scope) {
+  if (Object.prototype.hasOwnProperty.call(scope.locals, name)) {
+    return scope.locals[name];
+  }
+  return Object.prototype.hasOwnProperty.call(scope.argValues, name) ? scope.argValues[name] : 0;
 }
 
 // Execute the syntax element's leave process, if any. The leave process is an
@@ -686,9 +710,29 @@ function executeCodeExpression(expression, scope) {
 // `leaveProcessBody`) that runs immediately after the element is read, in the
 // same scope as the enclosing structure. This mirrors the inline leave-process
 // code the C++ generator emits after each read.
-function runLeaveProcess(element, scope) {
-  if (element && element.leaveProcessBody) {
+function runLeaveProcess(element, scope, subscripts = []) {
+  if (!element || !element.leaveProcessBody) {
+    return;
+  }
+
+  // Bind the element's subscript names (e.g. "m") as arguments for the leave process.
+  const names = element.subscriptNames || [];
+  const saved = names.map((name) => [name, Object.prototype.hasOwnProperty.call(scope.argValues, name), scope.argValues[name]]);
+  names.forEach((name, index) => {
+    if (index < subscripts.length) {
+      scope.argValues[name] = subscripts[index];
+    }
+  });
+  try {
     executeStatement(element.leaveProcessBody, scope);
+  } finally {
+    for (const [name, existed, value] of saved) {
+      if (existed) {
+        scope.argValues[name] = value;
+      } else {
+        delete scope.argValues[name];
+      }
+    }
   }
 }
 
@@ -871,6 +915,18 @@ function parseElement(element, scope, options = {}) {
 
   if (element.descriptor === 'se') {
     return scope.ctx.reader.readSE();
+  }
+
+  if (element.descriptor === 'st' && element.argument === 'v') {
+    const reader = scope.ctx.reader;
+    if (reader.position() % 8 !== 0) {
+      throw new RangeError(`st(v) element ${element.name} is not byte aligned`);
+    }
+    const bytes = [];
+    for (let byte = reader.readBits(8); byte !== 0; byte = reader.readBits(8)) {
+      bytes.push(byte);
+    }
+    return Buffer.from(bytes).toString('latin1');
   }
 
   return null;
@@ -1101,9 +1157,7 @@ function readAssignable(target, scope) {
   }
 
   if (target.kind === 'LocalVariableReference') {
-    return Object.prototype.hasOwnProperty.call(scope.locals, target.name)
-      ? scope.locals[target.name]
-      : 0;
+    return readLocalVariable(target.name, scope);
   }
 
   if (target.kind === 'ArgumentReference') {

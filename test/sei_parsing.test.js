@@ -33,6 +33,10 @@ for (const type of [43, 44, 45, 46]) {
 assert.throws(() => parseNal([86, 1, 68, 4, 255, 1, 0xaa, 0x80]), RangeError);
 assert.throws(() => parseNal([86, 1, 6, 0, 0x00]), RangeError);
 
+// An atlas adaptation parameter set must consume its whole NAL unit.
+parseNal([0x5e, 1, 0xa0]);
+assert.throws(() => parseNal([0x5e, 1, 0xa0, 0x80]), /under-consumed/);
+
 const extension = parseNal([86, 1, 6, 1, 0xa8, 0x80]);
 assert(extension.elements.some(([name, value]) => name === 'sp_reserved_payload_extension_data' && value === 10));
 

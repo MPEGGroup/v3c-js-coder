@@ -35,6 +35,7 @@ export class BitstreamReader {
   constructor(buffer) {
     this.buffer = coerceBuffer(buffer);
     this.bitPosition = 0;
+    this.limitBit = this.buffer.length * 8;
   }
 
   position() {
@@ -46,7 +47,7 @@ export class BitstreamReader {
   }
 
   readBit() {
-    if (this.bitPosition >= this.buffer.length * 8) {
+    if (this.bitPosition >= this.limitBit) {
       throw new RangeError('Read past end of bitstream');
     }
 

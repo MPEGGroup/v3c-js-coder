@@ -286,6 +286,33 @@ function invokeStructureReference(expression, scope) {
 
   const args = (expression.arguments || []).map((arg) => evaluateExpression(arg, scope));
 
+  if (expression.syntaxStructure === 'sei_payload') {
+    const reader = scope.ctx.reader;
+    const payloadSize = toNumber(args[1]);
+    const end = reader.position() + payloadSize * 8;
+    if (!Number.isSafeInteger(payloadSize) || payloadSize < 0 || end > reader.limitBit) {
+      throw new RangeError('SEI payload exceeds RBSP boundary');
+    }
+    const previousLimit = reader.limitBit;
+    const previousPayloadLimit = scope.globals.__sei_payload_limit_bit;
+    reader.limitBit = end;
+    scope.globals.__sei_payload_limit_bit = end;
+    try {
+      const result = scope.hooks.invokeStructure(expression.syntaxStructure, scope.ctx, ...args);
+      if (reader.position() !== end) {
+        throw new RangeError('SEI payload did not consume its declared size');
+      }
+      return result;
+    } finally {
+      reader.limitBit = previousLimit;
+      if (previousPayloadLimit === undefined) {
+        delete scope.globals.__sei_payload_limit_bit;
+      } else {
+        scope.globals.__sei_payload_limit_bit = previousPayloadLimit;
+      }
+    }
+  }
+
   // Compatibility: C++ traversal does not descend into ref_list_struct(1)
   // from atlas_tile_header in the CB01 path.
   if (
@@ -409,6 +436,28 @@ function invokeFreeFunction(expression, scope) {
           scope.hooks.invokeStructure('atlas_adaptation_parameter_set_rbsp', scope.ctx);
         } else if (nalUnitType === 37) {
           scope.hooks.invokeStructure('atlas_frame_parameter_set_rbsp', scope.ctx);
+        } else if (nalUnitType >= 43 && nalUnitType <= 46) {
+          const reader = scope.ctx.reader;
+          if (payloadLimitBit > reader.limitBit) {
+            throw new RangeError('SEI RBSP exceeds bitstream boundary');
+          }
+          const previousLimit = reader.limitBit;
+          const previousSeiRbsp = scope.globals.__sei_rbsp_active;
+          reader.limitBit = payloadLimitBit;
+          scope.globals.__sei_rbsp_active = true;
+          try {
+            scope.hooks.invokeStructure('sei_rbsp', scope.ctx);
+            if (reader.position() !== payloadLimitBit) {
+              throw new RangeError('SEI RBSP did not consume its declared size');
+            }
+          } finally {
+            reader.limitBit = previousLimit;
+            if (previousSeiRbsp === undefined) {
+              delete scope.globals.__sei_rbsp_active;
+            } else {
+              scope.globals.__sei_rbsp_active = previousSeiRbsp;
+            }
+          }
         } else if (nalUnitType <= 29) {
           // NAL_TRAIL_N(0)..NAL_RSV_IRAP_ACL_29: atlas tile data (trailing, IDR, etc.)
           scope.hooks.invokeStructure('atlas_tile_layer_rbsp', scope.ctx);
@@ -542,6 +591,23 @@ function invokeFreeFunction(expression, scope) {
       return scope.hooks.moreRbspData(scope.ctx);
     }
 
+    if (scope.model.name === 'sei_rbsp' && Object.prototype.hasOwnProperty.call(scope.globals, '__rbsp_payload_limit_bit')) {
+      const reader = scope.ctx.reader;
+      const start = reader.position();
+      const limit = toNumber(scope.globals.__rbsp_payload_limit_bit);
+      try {
+        reader.readBit();
+        while (reader.position() < limit) {
+          if (reader.readBit()) {
+            return true;
+          }
+        }
+        return false;
+      } finally {
+        reader.seek(start);
+      }
+    }
+
     if (Object.prototype.hasOwnProperty.call(scope.globals, '__rbsp_payload_limit_bit')) {
       const limitBit = toNumber(scope.globals.__rbsp_payload_limit_bit);
       return scope.ctx.reader.position() < limitBit;
@@ -555,6 +621,10 @@ function invokeFreeFunction(expression, scope) {
       return scope.hooks.moreDataInPayload(scope.ctx, ...args);
     }
 
+    if (Object.prototype.hasOwnProperty.call(scope.globals, '__sei_payload_limit_bit')) {
+      return scope.ctx.reader.position() < scope.globals.__sei_payload_limit_bit;
+    }
+
     if (Object.prototype.hasOwnProperty.call(scope.globals, '__rbsp_payload_limit_bit')) {
       const limitBit = toNumber(scope.globals.__rbsp_payload_limit_bit);
       return scope.ctx.reader.position() < limitBit;
@@ -564,15 +634,21 @@ function invokeFreeFunction(expression, scope) {
   }
 
   if (name === 'payload_extension_present') {
-    return typeof scope.hooks.payloadExtensionPresent === 'function'
-      ? scope.hooks.payloadExtensionPresent(scope.ctx)
-      : false;
+    if (typeof scope.hooks.payloadExtensionPresent === 'function') {
+      return scope.hooks.payloadExtensionPresent(scope.ctx);
+    }
+    return seiPayloadStopBitDistance(scope) > 0;
   }
 
   if (name === 'sp_reserved_payload_extension_data_bit_depth') {
-    return typeof scope.hooks.spReservedPayloadExtensionDataBitDepth === 'function'
-      ? scope.hooks.spReservedPayloadExtensionDataBitDepth(scope.ctx)
-      : 0;
+    if (typeof scope.hooks.spReservedPayloadExtensionDataBitDepth === 'function') {
+      return scope.hooks.spReservedPayloadExtensionDataBitDepth(scope.ctx);
+    }
+    const distance = seiPayloadStopBitDistance(scope);
+    if (distance < 0) {
+      throw new RangeError('SEI payload has no alignment stop bit');
+    }
+    return distance;
   }
 
   if (name === 'video_sub_bitstream') {
@@ -731,12 +807,35 @@ function evaluateInfix(expression, scope) {
   }
 }
 
+function seiPayloadStopBitDistance(scope) {
+  const reader = scope.ctx.reader;
+  const start = reader.position();
+  const limit = scope.globals.__sei_payload_limit_bit;
+  if (limit === undefined) {
+    throw new Error('SEI payload boundary is not available');
+  }
+  try {
+    for (let position = limit - 1; position >= start; position -= 1) {
+      reader.seek(position);
+      if (reader.readBit()) {
+        return position - start;
+      }
+    }
+    return -1;
+  } finally {
+    reader.seek(start);
+  }
+}
+
 function parseElement(element, scope, options = {}) {
   const allowInferred = options.allowInferred !== false;
 
   if (element.fixedValue !== null) {
     if (Number.isInteger(element.argument) && (element.descriptor === 'f' || element.descriptor === 'u' || element.descriptor === 'b' || element.descriptor === 'i' || element.descriptor === 'fl')) {
-      scope.ctx.reader.readBits(element.argument);
+      const value = scope.ctx.reader.readBits(element.argument);
+      if (scope.globals.__sei_rbsp_active && value !== element.fixedValue) {
+        throw new RangeError(`Unexpected fixed value for ${element.name}`);
+      }
     }
     return element.fixedValue;
   }
@@ -1071,8 +1170,17 @@ function decodeFloat(raw, width) {
     return new DataView(bytes.buffer).getFloat32(0, false);
   }
 
-  // Unknown float width: keep the raw value but ensure bits were consumed.
-  return toNumber(raw);
+  if (width === 64) {
+    const bytes = new Uint8Array(8);
+    let bits = BigInt(raw);
+    for (let i = 7; i >= 0; i -= 1) {
+      bytes[i] = Number(bits & 255n);
+      bits >>= 8n;
+    }
+    return new DataView(bytes.buffer).getFloat64(0, false);
+  }
+
+  throw new RangeError(`Unsupported floating-point width: ${width}`);
 }
 
 function decodeSigned(raw, width) {
